@@ -3,11 +3,11 @@ import java.util.Objects;
 import java.util.Random;
 
 public class BankAccount {
-    private String ownerName;
+    private final String ownerName;
     private int balance;
-    private LocalDateTime openDate;
+    private final LocalDateTime openDate;
     private boolean isBlocked;
-    private String number;
+    private final String number;
     public BankAccount(String ownerName) {
         this.ownerName = ownerName;
         this.balance = 0;
