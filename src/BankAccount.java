@@ -15,6 +15,7 @@ public class BankAccount {
         this.isBlocked = false;
         this.number = generateAccountNumber();
     }
+
     private String generateAccountNumber() {
         Random random = new Random();
         StringBuilder sb = new StringBuilder();
