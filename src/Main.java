@@ -9,7 +9,7 @@ public class Main {
         System.out.println("Задание 1. Работа с лямбда-выражениями");
 
         System.out.println("1.1. Лямбда выражение для интерфейса Printable");
-        Printable printable = () -> System.out.println("Печатает!");
+        Printable printable = () -> System.out.println("Тест");
         printable.print();
 
         System.out.println("\n1.2. Проверка пустой строки");
@@ -34,6 +34,9 @@ public class Main {
         System.out.println("Java -> " + startsJorNEndsA.test("Java"));
         System.out.println("Nanana -> " + startsJorNEndsA.test("Nanana"));
         System.out.println("Sigma -> " + startsJorNEndsA.test("Sigma"));
+        System.out.println("Joke -> " + startsJorNEndsA.test("Joke"));
+        System.out.println("Norilsk -> " + startsJorNEndsA.test("Norilsk"));
+        System.out.println("Norilska -> " + startsJorNEndsA.test("Norilska"));
 
         System.out.println("\n1.4. Лямбда выражение для HeavyBox");
         HeavyBox box = new HeavyBox(52);
@@ -59,8 +62,9 @@ public class Main {
         DeprecatedExScanner.scan(OldService.class);
 
         System.out.println("\n2.2. Кастомная сериализация в JSON с аннотацией @JsonField");
-        UserProfile p = new UserProfile("Karina", 21, true, "INT-001");
-        String json = JsonSerializer.toJson(p);
-        System.out.println(json);
+        UserProfile u = new UserProfile(2, "Karina", 21, true, UserProfile.Role.ADMIN);
+        UserProfile u1 = new UserProfile(2, null, 1, false, UserProfile.Role.USER);
+        System.out.println("u to json: " + JsonSerializer.toJson(u));
+        System.out.println("u1 to json: " + JsonSerializer.toJson(u1));
     }
 }

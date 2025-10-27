@@ -36,9 +36,18 @@ public class JsonSerializer {
     }
 
     private static String toJsonValue(Object v) {
-        if (v == null) return "null";
+        if (v ==  null) return "null";
+        if (v instanceof String) {
+            return "\"" + escape((String) v) + "\"";
+        }
+        if (v instanceof Character) {
+            return "\"" + escape(String.valueOf(v)) + "\"";
+        }
         if (v instanceof Number || v instanceof Boolean) {
             return String.valueOf(v);
+        }
+        if (v.getClass().isEnum()) {
+            return "\"" + escape(((Enum<?>) v).name()) + "\"";
         }
 
         return "\"" + escape(String.valueOf(v)) + "\"";

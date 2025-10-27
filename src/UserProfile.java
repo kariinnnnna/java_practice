@@ -1,16 +1,20 @@
 public class UserProfile {
-    @JsonField(name = "first_name")
-    private final String firstName;
+    @JsonField(name = "id")
+    private int id;
+    @JsonField(name = "full_name")
+    private String name;
     @JsonField(name = "age_years")
     private final int age;
     @JsonField(name = "active")
-    private final boolean active;
-    private final String internalId;
-
-    public UserProfile(String firstName, int age, boolean active, String internalId) {
-        this.firstName = firstName;
+    private boolean active;
+    @JsonField(name = "role")
+    private Role role;
+    public enum Role {ADMIN, USER}
+    public UserProfile(int id, String name, int age, boolean active, Role role){
+        this.id = id;
+        this.name = name;
         this.age = age;
         this.active = active;
-        this.internalId = internalId;
+        this.role = role;
     }
 }
